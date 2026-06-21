@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"order-management-system/internal/logger"
 	"order-management-system/internal/models"
 	"order-management-system/internal/service"
 )
@@ -42,6 +43,11 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.WriteHeader(http.StatusCreated)
+
+	logger.Log.Println(
+		"User registered:",
+		user.Username,
+	)
 
 	json.NewEncoder(w).Encode(map[string]string{
 		"message": "User created successfully",
@@ -89,5 +95,10 @@ func (h *AuthHandler) Login(
 		map[string]string{
 			"token": token,
 		},
+	)
+
+	logger.Log.Println(
+		"User login:",
+		req.Username,
 	)
 }
